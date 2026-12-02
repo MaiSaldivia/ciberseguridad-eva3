@@ -1,6 +1,5 @@
 from flask import Flask, request, render_template_string
 from prometheus_flask_exporter import PrometheusMetrics
-
 app = Flask(__name__)
 
 # Expone métricas en /metrics para que Prometheus y Grafana monitoreen la app en producción
@@ -9,7 +8,7 @@ metrics = PrometheusMetrics(app)
 @app.after_request
 def add_security_headers(response):
     # Mitiga XSS e inyección de contenido (CWE-693)
-    response.headers['Content-Security-Policy'] = "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"
+    response.headers['Content-Security-Policy'] = "default-src 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self';"
     # Mitiga Clickjacking (CWE-1021)
     response.headers['X-Frame-Options'] = 'DENY'
     # Evita MIME-sniffing
