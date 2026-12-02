@@ -34,12 +34,13 @@ pipeline {
         stage('4. Despliegue a Producción (Deploy)') {
             steps {
                 echo 'Desplegando aplicación en entorno de producción...'
+                sh 'docker rm -f securedev-test || true'
                 sh 'docker rm -f securedev-prod || true'
                 sh 'docker run -d --name securedev-prod --network ciberseguridad-eva3_devsecops-net -p 5000:5000 securedev-app:latest'
-                sh 'docker rm -f securedev-test || true'
             }
         }
     }
+    
 
     post {
         always {
