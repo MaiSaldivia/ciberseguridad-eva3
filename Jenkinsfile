@@ -21,12 +21,14 @@ pipeline {
 
         stage('3. Pruebas Automatizadas de Seguridad (OWASP ZAP)') {
             steps {
-                echo 'Ejecutando escaneo dinámico DAST con OWASP ZAP (Baseline 1 min)...'
+                echo 'Ejecutando escaneo dinámico DAST con OWASP ZAP...'
                 sh '''
-                    timeout 180 docker run --rm --network ciberseguridad-eva3_devsecops-net \
-                    -v $(pwd):/zap/wrk/:rw \
+                    docker rm -f zap-scanner || true
+                    docker run --name zap-scanner --network ciberseguridad-eva3_devsecops-net \
                     ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
-                    -t http://securedev-test:5000 -m 1 -r reporte_zap.html || true
+                    -t "http://securedev-test:5000/?input=test" -m 1 -r reporte_zap.html || true
+                    docker cp zap-scanner:/zap/wrk/reporte_zap.html ./reporte_zap.html || true
+                    docker rm -f zap-scanner || true
                 '''
             }
         }
