@@ -13,7 +13,7 @@ pipeline {
             steps {
                 echo 'Levantando contenedor para pruebas de integración y seguridad...'
                 sh 'docker rm -f securedev-test || true'
-                sh 'docker run -d --name securedev-test --network ciberseguridad-eva3_devsecops-net -p 5000:5000 securedev-app:latest'
+                sh 'docker run -d --name securedev-test --network ciberseguridad-eva3_devsecops-net securedev-app:latest'
                 sh 'sleep 4'
                 sh 'curl -f http://securedev-test:5000/health'
             }
