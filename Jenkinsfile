@@ -25,9 +25,8 @@ pipeline {
                 sh '''
                     docker rm -f zap-scanner || true
                     docker run --name zap-scanner --network ciberseguridad-eva3_devsecops-net \
-                    ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
-                    -t "http://securedev-test:5000/?input=test" -m 1 -r reporte_zap.html || true
-                    docker cp zap-scanner:/zap/wrk/reporte_zap.html ./reporte_zap.html || true
+                    ghcr.io/zaproxy/zaproxy:stable bash -c "mkdir -p /zap/wrk && zap-baseline.py -t 'http://securedev-test:5000/?input=test' -m 1 -r reporte_zap.html" || true
+                    docker cp zap-scanner:/zap/wrk/reporte_zap.html ./reporte_zap.html
                     docker rm -f zap-scanner || true
                 '''
             }
